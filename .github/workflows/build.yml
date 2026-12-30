@@ -20,6 +20,14 @@ jobs:
           mkdir -p app/src/main/assets
           mv vosk-model-small-ru-0.22 app/src/main/assets/model-ru
           date +%s > app/src/main/assets/model-ru/uuid
+          mkdir -p app/libs app/src/main/assets/v2
+          G=https://github.com/k2-fsa/sherpa-onnx/releases/download
+          H=https://huggingface.co/csukuangfj/sherpa-onnx-nemo-ctc-punct-giga-am-v3-russian-2025-12-16/resolve/main
+          curl -fL -o app/libs/sherpa-onnx.aar $G/v1.13.8/sherpa-onnx-1.13.8.aar
+          curl -fL -o app/src/main/assets/v2/model.int8.onnx $H/model.int8.onnx
+          curl -fL -o app/src/main/assets/v2/tokens.txt $H/tokens.txt
+          curl -fL -o app/src/main/assets/v2/vad.onnx $G/asr-models/silero_vad.onnx
+          curl -fL -o app/src/main/assets/v2/speaker.onnx $G/speaker-recongition-models/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
